@@ -1,0 +1,57 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import ChatPage from "./pages/ChatPage";
+import AboutPage from "./pages/AboutPage";
+import ServicesPage from "./pages/ServicesPage";
+import FinancePage from "./pages/FinancePage";
+import HealthcarePage from "./pages/HealthcarePage";
+import EnergyPage from "./pages/EnergyPage";
+import EntertainmentPage from "./pages/EntertainmentPage";
+import ITSolutionsPage from "./pages/ITSolutionsPage";
+import DataEngineeringPage from "./pages/DataEngineeringPage";
+import DataScienceAIPage from "./pages/DataScienceAIPage";
+import CloudSolutionsPage from "./pages/CloudSolutionsPage";
+import ProductsPage from "./pages/ProductsPage";
+import CareersPage from "./pages/CareersPage";
+import JobDetailPage from "./pages/JobDetailPage";
+import ContactPage from "./pages/ContactPage";
+import NotFound from "./pages/NotFound";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/finance" element={<FinancePage />} />
+          <Route path="/services/healthcare" element={<HealthcarePage />} />
+          <Route path="/services/energy" element={<EnergyPage />} />
+          <Route path="/services/entertainment" element={<EntertainmentPage />} />
+          <Route path="/services/it-solutions" element={<ITSolutionsPage />} />
+          <Route path="/services/data-engineering" element={<DataEngineeringPage />} />
+          <Route path="/services/data-science-ai" element={<DataScienceAIPage />} />
+          <Route path="/services/cloud-solutions" element={<CloudSolutionsPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/careers/:jobId" element={<JobDetailPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
